@@ -1,0 +1,9 @@
+plugins {
+    id 'com.android.application' version '9.5.3' apply false
+}
+
+if (System.getenv("INS_BUILD_DIR")) {
+    allprojects { project ->
+        project.layout.buildDirectory.set(new File(System.getenv("INS_BUILD_DIR"), project.name))
+    }
+}
