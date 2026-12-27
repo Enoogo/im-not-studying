@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
     private final ArrayList<AppEntry> apps = new ArrayList<>();
     private final ActivityResultLauncher<String> cameraPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
-                if (!granted) Toast.makeText(this, "Camera permission is required for photo actions.", Toast.LENGTH_LONG).show();
+                if (!granted) Toast.makeText(this, chinese() ? "拍照操作需要相机权限。" : "Camera permission is required for photo actions.", Toast.LENGTH_LONG).show();
             });
 
     @Override protected void attachBaseContext(Context base) {
